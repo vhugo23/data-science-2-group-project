@@ -2,6 +2,24 @@
 
 Group 30's COSC 4337 project combines audio-spoof detection with transcript-based scam classification in an offline call-triage prototype. It is a research prototype, not a real-time service.
 
+## Results
+
+The final report and the DSI showcase poster are in [`docs/`](docs/): [final report (PDF)](docs/COSC_4337_Group_30_Final_Report.pdf) and [poster (PDF)](docs/poster/DSI_Showcase_Poster.pdf).
+
+[![Showcase poster](docs/poster/poster_preview.png)](docs/poster/DSI_Showcase_Poster.pdf)
+
+| Track | Evaluation data | Model | Result |
+|---|---|---|---|
+| Audio | ASVspoof 2019 LA eval (71,237 clips) | MFCC + logistic regression | ROC-AUC 0.720, EER 35.0% |
+| Audio | ASVspoof 2019 LA eval | wav2vec 2.0 mean + LR | ROC-AUC 0.937, EER 12.9% |
+| Audio | ASVspoof 2019 LA eval | wav2vec 2.0 layer 5 mean+SD + LR | ROC-AUC 0.971, EER 8.6% |
+| Audio, external | In-the-Wild (31,779 clips, no tuning) | layer 5 / MFCC | EER 25.8% / 50.3% |
+| Audio, noise | ASVspoof eval at 20, 10, 5, 0 dB SNR | layer 5 | EER 16.9%, 27.1%, 35.2%, 40.9% |
+| Text | 192 synthetic validation dialogues | TF-IDF LR and frozen MiniLM | F1 1.00 for both; MiniLM 0.939 with only the first 25% of turns |
+| Fusion | 384 constructed validation pairs | fixed product rule | ROC-AUC 0.998 (95% CI 0.994–1.000), PR-AUC 0.993 |
+
+The audio and text come from separate datasets, so the fusion numbers come from built pairs and not from real calls. The held-out text test and the challenge set are still unfinished. The report covers these limits in detail.
+
 ## Setup
 
 Install [uv](https://docs.astral.sh/uv/) and Python 3.12. From the repository root, create the environment outside any cloud-synced folder, then install the exact versions in `uv.lock`.
